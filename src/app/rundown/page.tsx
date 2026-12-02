@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import LogoIqos from "@/components/LogoIqos";
 import DayOne from "@/components/rundown/DayOne";
 import DayThree from "@/components/rundown/DayThree";
@@ -8,6 +9,14 @@ import DayTwo from "@/components/rundown/DayTwo";
 import MainRundown from "@/components/rundown/MainRundown";
 
 export default function RundownPage() {
+	return (
+		<Suspense>
+			<RundownContent />
+		</Suspense>
+	);
+}
+
+function RundownContent() {
 	const searchParams = useSearchParams();
 
 	const currentPage = searchParams.get("day");

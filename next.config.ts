@@ -1,8 +1,16 @@
 import type { NextConfig } from "next";
 
+// `npm run build:static` sets STATIC_EXPORT=true to emit plain HTML into `out/`
+// for offline kiosk use. Normal dev / Vercel builds are unaffected.
+const isStatic = process.env.STATIC_EXPORT === "true";
+
 const nextConfig: NextConfig = {
-	/* config options here */
 	allowedDevOrigins: ["192.168.1.10"],
+	...(isStatic && {
+		output: "export",
+		trailingSlash: true,
+		images: { unoptimized: true },
+	}),
 };
 
 export default nextConfig;

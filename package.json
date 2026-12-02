@@ -5,6 +5,7 @@
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
+		"build:static": "cross-env STATIC_EXPORT=true next build",
 		"start": "next start",
 		"lint": "biome check",
 		"format": "biome format --write",
@@ -38,6 +39,7 @@
 		"@types/node": "^20",
 		"@types/react": "^19",
 		"@types/react-dom": "^19",
+		"cross-env": "^10.1.0",
 		"drizzle-kit": "^0.31.5",
 		"tailwindcss": "^4",
 		"tsx": "^4.20.6",
