@@ -1,24 +1,24 @@
-import BacktoMain from "../BacktoMain";
-import MainNavButton from "../MainNavButton";
+import Link from "next/link";
+
+const DAYS = [
+	{ n: 1, href: "/rundown?day=day1" },
+	{ n: 2, href: "/rundown?day=day2" },
+	{ n: 3, href: "/rundown?day=day3" },
+];
 
 export default function MainRundown() {
 	return (
-		<>
-			<div className="flex flex-1 items-center justify-center pt-[100px]">
-				<h1 className="tottem-headline text-center text-[86px] leading-[1.15]">
-					Stage
-					<br />
-					Rundown
-				</h1>
-			</div>
-
-			<nav className="flex flex-col items-center gap-[45px] pb-[420px]">
-				<MainNavButton iqosLabel="DAY 1" iqosLink="/rundown?day=day1" />
-				<MainNavButton iqosLabel="DAY 2" iqosLink="/rundown?day=day2" />
-				<MainNavButton iqosLabel="DAY 3" iqosLink="/rundown?day=day3" />
-			</nav>
-
-			<BacktoMain />
-		</>
+		<nav className="mt-[480px] flex items-center gap-[50px]">
+			{DAYS.map((d) => (
+				<Link
+					key={d.n}
+					href={d.href}
+					className="tottem-pill flex size-[222px] flex-col items-center justify-center rounded-[28px]! font-iqos uppercase"
+				>
+					<span className="text-[48px] leading-none">Day</span>
+					<span className="text-[110px] leading-none font-bold">{d.n}</span>
+				</Link>
+			))}
+		</nav>
 	);
 }

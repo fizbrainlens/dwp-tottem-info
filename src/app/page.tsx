@@ -15,9 +15,12 @@ export default function Home() {
 			</div>
 
 			<nav className="flex flex-col items-center gap-[45px] pb-[320px]">
-				<MainNavButton iqosLabel="DWP MAPS" iqosLink="/map" />
-				<MainNavButton iqosLabel="PROGRAM PRIVILEGES" iqosLink="/privileges" />
-				<MainNavButton iqosLabel="STAGE RUNDOWN" iqosLink="/rundown" />
+				<MainNavButton iqosLabel="Curious Beats x DWP Map" iqosLink="/map" />
+				<MainNavButton
+					iqosLabel="Programs & Privileges"
+					iqosLink="/privileges"
+				/>
+				<MainNavButton iqosLabel="Stage Rundown" iqosLink="/rundown" />
 			</nav>
 		</div>
 	);

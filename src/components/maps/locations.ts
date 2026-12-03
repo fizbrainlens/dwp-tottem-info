@@ -2,9 +2,7 @@
  * Single source of truth for every map location: popup copy, points and the
  * hotspot position on the main map. `key` is the `/map?page=<key>` value.
  *
- * Copy for Registration Booth comes from the 2026 mockup; the rest is
- * transcribed from the 2025 popups (public/popup/pop-*.png) until the 2026
- * copy is delivered.
+ * Copy follows the 2026 Curious Beats x DWP design exactly — do not add text.
  */
 
 export type PointItem = { label: string; points: number };
@@ -14,14 +12,19 @@ export type Location = {
 	title: string;
 	/** File inside /public/icon (with extension). */
 	icon: string;
+	/** Plain description. Use `lead` for the bold first line (Iconic Tower). */
 	description: string;
-	/** Grey highlight box shown next to the points coin (e.g. collaboration name). */
-	highlight?: string;
-	/** Single points reward shown as "<coin> Points". */
+	/** Bold line shown above the description. */
+	lead?: string;
+	/** Cyan box under the description: bold `title` + `body`. */
+	callout?: { title: string; body: string };
+	/** Single points reward shown as "<coin> Points" in the card's top-right tab. */
 	points?: number;
-	/** Several point corners (House of IQOS). */
+	/** Several point rows (House of IQOS), rendered in two columns. */
 	pointItems?: PointItem[];
-	/** Show "*TnC applies". */
+	/** Top edge (page px) of the popup card. Defaults to 840. */
+	cardTop?: number;
+	/** Show "*T&C Apply". */
 	tnc?: boolean;
 	/** Centre of the location in % of /2026/map-tottem-crop.png. Omit if not on the map. */
 	hotspot?: { top: number; left: number };
@@ -33,106 +36,111 @@ export const LOCATIONS: Location[] = [
 		title: "Registration Booth",
 		icon: "icon-regbooth.png",
 		description:
-			"The first stop to your smooth experience. Quick, easy, and made for your comfort",
+			"The first stop in your journey of discovery. Quick, easy and effortless.",
 		hotspot: { top: 31.7, left: 7.3 },
-	},
-	{
-		key: "houseofiqos",
-		title: "House of IQOS",
-		icon: "icon-houseofiqos.png",
-		description:
-			"Welcome to the home of curiosity. Discover, explore, and collect points for a chance to unlock exclusive rewards",
-		pointItems: [
-			{ label: "Iluma Corner", points: 200 },
-			{ label: "Bonds Corner", points: 100 },
-			{ label: "Veev Corner", points: 100 },
-			{ label: "Zyn Corner", points: 100 },
-			{ label: "Personalize Engrave", points: 100 },
-			{ label: "Unlock Loyalty", points: 400 },
-		],
-		tnc: true,
-	},
-	{
-		key: "vvipblowfish",
-		title: "VVIP Blowfish",
-		icon: "icon-vvipblowfish.png",
-		description:
-			"An exclusive haven for unforgettable celebrations. Toast to the night with panoramic views, refined ambiance, and luxurious comfort.",
-		hotspot: { top: 25.8, left: 71.5 },
-	},
-	{
-		key: "tunnelexperience",
-		title: "Tunnel Experience",
-		icon: "icon-tunnelexperience.png",
-		description:
-			"Step into an immersive tunnel filled with vibrant visuals that transport you into a new flavorful world.",
-		hotspot: { top: 26.3, left: 17.4 },
-	},
-	{
-		key: "stage3",
-		title: "Stage 3",
-		icon: "icon-stage3.png",
-		description:
-			"Where the bass hits harder, the vibe runs raw, and the night feels different. You don’t just hear it, you feel it.",
-		hotspot: { top: 75.7, left: 51.8 },
-	},
-	{
-		key: "penthouse",
-		title: "Penthouse",
-		icon: "icon-penthouse.png",
-		highlight: "You X Darbotz X Stereoflow",
-		points: 100,
-		description:
-			"Immerse yourself in a luxurious experience at the Garuda Stage dock. Collaboration space designed to spark creativity and uncover unexpected moments.",
-		tnc: true,
-		hotspot: { top: 19.9, left: 62.5 },
-	},
-	{
-		key: "qridestation",
-		title: "Q-Ride Station",
-		icon: "icon-qride.png",
-		description: "Hop on your ride and skip the traffic hassle",
-		hotspot: { top: 45.1, left: 8.2 },
-	},
-	{
-		key: "immersivefoyer",
-		title: "Immersive Foyer",
-		icon: "icon-foyer.svg",
-		// Placeholder copy — replace when the 2026 copy is delivered.
-		description:
-			"Step into the Curious Beats world before you enter the main gate.",
-		hotspot: { top: 25, left: 13.4 },
-	},
-	{
-		key: "thediscoverydeck",
-		title: "The Discovery Deck",
-		icon: "icon-thediscoverydeck.png",
-		description:
-			"Enjoy the best view at the center of the main stage. An exclusive experience designed for the curious and those seeking unexpected moments.",
 	},
 	{
 		key: "giantmap",
 		title: "Giant Map",
 		icon: "icon-giantmap.png",
 		description:
-			"Find your way to every beat. Your ultimate guide to explore, vibe, and never get lost.",
+			"Find your way to your next discovery. Your ultimate guide to explore.",
 		hotspot: { top: 25.5, left: 10.4 },
+	},
+	{
+		key: "vvipblowfish",
+		title: "VVIP Blowfish",
+		icon: "icon-vvipblowfish.png",
+		description:
+			"The ultimate spot to unwind and celebrate. Exclusive views and elevated vibes all night long.",
+		hotspot: { top: 25.8, left: 71.5 },
+	},
+	{
+		key: "stage1",
+		title: "Main Stage",
+		icon: "icon-stage.png",
+		description:
+			"Dance beneath the wings of Garuda Stage, where the beat comes to life.",
+		hotspot: { top: 10.7, left: 83.5 },
+	},
+	{
+		key: "houseofiqos",
+		title: "House of IQOS",
+		icon: "icon-houseofiqos.png",
+		description:
+			"Welcome to the land of the curious. Discover, explore and collect points for a chance to get exclusive rewards*.",
+		pointItems: [
+			{ label: "See Yourself Beyond", points: 50 },
+			{ label: "Find your true Bond", points: 50 },
+			{ label: "Curiosity in 360", points: 50 },
+			{ label: "Road to Unlimited", points: 50 },
+			{ label: "Iconic Glow Up", points: 0 },
+			{ label: "Taste Experience", points: 100 },
+			{ label: "Turn Beats into Art", points: 50 },
+			{ label: "IQOS Club Privilege", points: 50 },
+		],
+		tnc: true,
+		cardTop: 708,
+		hotspot: { top: 25.3, left: 49.7 },
+	},
+	{
+		key: "stage3",
+		title: "Stage 3",
+		icon: "icon-stage3.png",
+		description: "Turn up the feeling and move with the moment.",
+		hotspot: { top: 75.7, left: 51.8 },
+	},
+	{
+		key: "curiosityportal",
+		title: "Curiosity Portal",
+		icon: "icon-curiosityportal.svg",
+		description:
+			"A welcoming entry point where curiosity transports you into a new dimension.",
+		hotspot: { top: 35, left: 16.1 },
+	},
+	{
+		key: "qridestation",
+		title: "Q-Ride Station",
+		icon: "icon-qride.png",
+		description: "Hop on the ride and skip the traffic.",
+		hotspot: { top: 45.1, left: 8.2 },
+	},
+	{
+		key: "penthouse",
+		title: "Penthouse",
+		icon: "icon-penthouse.png",
+		description:
+			"Enjoy the best view of Garuda Stage while collecting points for exclusive rewards.",
+		hotspot: { top: 19.9, left: 62.5 },
 	},
 	{
 		key: "stage2",
 		title: "Stage 2",
 		icon: "icon-stage.png",
-		description:
-			"Feel the energy and never slow down. Hard dance and uplifting beats will elevate your experience.",
+		description: "Let every beat take you somewhere unexpected.",
 		hotspot: { top: 55.9, left: 87 },
 	},
 	{
-		key: "stage1",
-		title: "Stage 1",
-		icon: "icon-stage.png",
+		key: "drumnbus",
+		title: "Beats & Bus",
+		icon: "icon-drumnbus.png",
+		points: 50,
 		description:
-			"Dance beneath the wings of Garuda. The main hall of DWP, where energy comes alive.",
-		hotspot: { top: 10.7, left: 83.5 },
+			"Where local DJs spin and the vibe never stops. Join the groove, collect points, and feel the rhythm up close.",
+		hotspot: { top: 29, left: 37.8 },
+	},
+	{
+		key: "thediscoverydeck",
+		title: "The Discovery Deck",
+		icon: "icon-thediscoverydeck.png",
+		description:
+			"See DWP from a whole new angle. An exclusive spot above the crowd, made for the curious.",
+		callout: {
+			title: "Beyond the frame",
+			body: "Capture yourself with the Main Stage in a wide-angle shot.",
+		},
+		cardTop: 777,
+		hotspot: { top: 17.5, left: 59 },
 	},
 	{
 		key: "qrideshelter",
@@ -143,32 +151,13 @@ export const LOCATIONS: Location[] = [
 		hotspot: { top: 63, left: 8.3 },
 	},
 	{
-		key: "drumnbus",
-		title: "Beats & Bus",
-		icon: "icon-drumnbus.png",
-		points: 100,
-		description: "Unexpected beats awaits inside.",
-		tnc: true,
-		hotspot: { top: 29, left: 37.8 },
-	},
-	// Not in the legend, but still reachable from the map / old links.
-	{
-		key: "iqosland",
-		title: "IQOS Land",
-		icon: "icon-iqosland.png",
-		highlight: "Photo NRG",
-		points: 100,
-		description:
-			"Elevate your experience from the double-deck lounge. Take in sweeping views of the main stage while relaxing in style and collect points along the way to unlock exclusive rewards.",
-		tnc: true,
-		hotspot: { top: 21, left: 50.5 },
-	},
-	{
-		key: "keyholeportal",
-		title: "Keyhole Portal",
-		icon: "icon-keyhole-portal.png",
-		description:
-			"Step into the world of Darbotz & Stereoflow. A bold collaboration that opens a gateway to a flavorful world.",
+		key: "iconictower",
+		title: "Iconic Tower",
+		icon: "icon-iconictower.svg",
+		lead: "Ready To See Yourself on the big screen?",
+		description: "Get on camera and see yourself live on the LED.",
+		cardTop: 865,
+		hotspot: { top: 26.4, left: 31.8 },
 	},
 ];
 
@@ -177,19 +166,4 @@ export const LOCATION_BY_KEY: Record<string, Location> = Object.fromEntries(
 );
 
 /** Legend order, as in the 2026 design (3 columns, read left→right). */
-export const LEGEND_KEYS = [
-	"regbooth",
-	"houseofiqos",
-	"vvipblowfish",
-	"tunnelexperience",
-	"stage3",
-	"penthouse",
-	"qridestation",
-	"immersivefoyer",
-	"thediscoverydeck",
-	"giantmap",
-	"stage2",
-	"stage1",
-	"qrideshelter",
-	"drumnbus",
-] as const;
+export const LEGEND_KEYS = LOCATIONS.map((loc) => loc.key);

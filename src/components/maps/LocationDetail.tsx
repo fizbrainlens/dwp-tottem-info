@@ -53,14 +53,24 @@ function ZoomedMap({ location }: { location: Location }) {
 	);
 }
 
-function Coin({ value, size = 48 }: { value: number; size?: number }) {
+function Coin({
+	value,
+	size = 48,
+	label,
+}: {
+	value: number;
+	size?: number;
+	/** Tiny caption inside the coin (e.g. "Points"). */
+	label?: string;
+}) {
 	return (
 		<span
-			className="grid flex-none place-items-center rounded-full font-iqos font-bold text-white"
+			className="flex flex-none flex-col items-center justify-center rounded-full font-iqos font-bold text-white"
 			style={{
 				width: size,
 				height: size,
-				fontSize: size * 0.36,
+				fontSize: size * (label ? 0.34 : 0.4),
+				lineHeight: 1,
 				background:
 					"radial-gradient(circle at 50% 50%, #e8a530 0 52%, #f2c94c 54% 100%)",
 				boxShadow: "inset 0 0 0 2px #e0a93a, 0 1px 2px rgb(0 0 0 / 0.25)",
@@ -68,14 +78,21 @@ function Coin({ value, size = 48 }: { value: number; size?: number }) {
 			}}
 		>
 			{value}
+			{label && (
+				<span style={{ fontSize: size * 0.17, marginTop: 1 }}>{label}</span>
+			)}
 		</span>
 	);
 }
 
 function PopupCard({ location }: { location: Location }) {
+	const wide = !!location.pointItems;
 	return (
-		// Card is anchored by its bottom edge so longer content grows upward.
-		<div className="absolute bottom-[926px] left-[566px] w-[456px]">
+		// Card is anchored by its top edge (matches the design); content grows downward.
+		<div
+			className={`absolute ${wide ? "left-[435px] w-[590px]" : "left-[566px] w-[458px]"}`}
+			style={{ top: location.cardTop ?? 840 }}
+		>
 			{/* Icon bubble overlapping the top-left corner */}
 			<div className="absolute -top-[74px] -left-[65px] grid size-[88px] place-items-center rounded-full bg-white shadow-[0_0_24px_rgb(25_211_214/0.35)]">
 				<Image
@@ -105,55 +122,59 @@ function PopupCard({ location }: { location: Location }) {
 				}}
 			/>
 
-			<div className="rounded-[14px] rounded-tl-none bg-white px-8 pt-[30px] pb-7 font-iqos text-[#2b2833] shadow-[0_0_40px_rgb(25_211_214/0.45)]">
+			<div
+				className={`relative rounded-[14px] rounded-tl-none bg-white px-8 pb-7 font-iqos text-[#2b2833] shadow-[0_0_40px_rgb(25_211_214/0.45)] ${location.points ? "pt-[46px]" : "pt-[26px]"}`}
+			>
+				{location.points && (
+					<div className="absolute top-0 right-0 flex h-[64px] items-center gap-2 rounded-tr-[14px] rounded-bl-[14px] bg-tottem-cyan px-5 text-white">
+						<Coin value={location.points} size={40} />
+						<span className="text-[16px] font-bold">Points</span>
+					</div>
+				)}
+
 				<h2 className="text-[20px] leading-tight font-bold tracking-[0.02em] uppercase">
 					{location.title}
 				</h2>
 
-				{(location.highlight || location.points) && (
-					<div className="mt-4 flex items-center gap-3">
-						{location.highlight && (
-							<div className="flex-1 rounded-md bg-linear-to-r from-[#e9e9ec] to-[#cfcfd4] px-3 py-2 text-[16px] leading-snug font-bold">
-								{location.highlight}
-							</div>
-						)}
-						{location.points && (
-							<div className="flex items-center gap-2">
-								<Coin value={location.points} />
-								<span className="text-[18px]">Points</span>
-							</div>
-						)}
-					</div>
+				{location.lead && (
+					<p className="mt-3 text-[19px] leading-[1.35] font-bold">
+						{location.lead}
+					</p>
 				)}
-
-				<p className="mt-3 text-[18.5px] leading-[1.45]">
+				<p
+					className={`${location.lead ? "" : "mt-3"} text-[19px] leading-[1.35]`}
+				>
 					{location.description}
 				</p>
 
+				{location.callout && (
+					<div className="mt-4 rounded-lg bg-tottem-cyan px-6 py-3 text-[17px] leading-snug text-white">
+						<p className="font-bold">{location.callout.title}</p>
+						<p>{location.callout.body}</p>
+					</div>
+				)}
+
 				{location.pointItems && (
-					<div className="mt-4 grid grid-cols-3 gap-2">
-						{location.pointItems.map((item, i) => (
-							<div
-								key={item.label}
-								className={`flex flex-col items-center gap-1 rounded-md px-1 py-2 text-center ${
-									i % 2 === 0 ? "bg-[#ececef]" : ""
-								}`}
-							>
-								<span className="flex min-h-[34px] items-center text-[13px] leading-tight font-bold">
-									{item.label}
-								</span>
-								<Coin value={item.points} size={42} />
-								<span className="text-[13px]">Points</span>
-							</div>
+					<div className="mt-3 grid grid-cols-2 gap-x-[62px]">
+						{[0, 1].map((col) => (
+							<ul key={col}>
+								{location.pointItems
+									?.slice(col * 4, col * 4 + 4)
+									.map((item) => (
+										<li
+											key={item.label}
+											className="flex h-[34px] items-center justify-between border-b border-[#bdbdc4] text-[16px]"
+										>
+											<span>{item.label}</span>
+											<Coin value={item.points} size={30} label="Points" />
+										</li>
+									))}
+							</ul>
 						))}
 					</div>
 				)}
 
-				{location.tnc && (
-					<p className="mt-2 text-right text-[13px] text-[#55525e]">
-						*TnC applies
-					</p>
-				)}
+				{location.tnc && <p className="mt-4 text-[11px]">*T&amp;C Apply</p>}
 			</div>
 		</div>
 	);
