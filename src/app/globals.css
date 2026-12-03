@@ -28,35 +28,178 @@ body {
 	background-repeat: no-repeat;
 }
 
-/* Black glowing pill: purple rim on top, teal glow at the bottom */
+/*
+ * Neon buttons. Colours are sampled from the 2026 mockups. Each variant sets
+ * --ring (the 2px gradient border, drawn by the shared ::before below), its
+ * fill and its outer glow.
+ */
+
+/* Home menu pill: blue-violet left edge, white→purple→red top, red right
+   edge, cyan glow along the bottom centre; dark-red fill fading from the left. */
 @utility tottem-pill {
 	position: relative;
 	isolation: isolate;
 	border-radius: 9999px;
 	color: #fff;
-	background: linear-gradient(180deg, #0b0812 0%, #000 55%, #020c10 100%);
+	--ring:
+		linear-gradient(
+				90deg,
+				#4a3fe6 0%,
+				#8f7cf0 20%,
+				#f1eeff 45%,
+				#a466e0 68%,
+				#e3243a 88%,
+				#c81a2e 100%
+			)
+			top / 100% 50% no-repeat,
+		linear-gradient(
+				90deg,
+				#3d34d8 0%,
+				#1b1440 18%,
+				#0d8f9c 38%,
+				#22d3dc 55%,
+				#0d8f9c 72%,
+				#3a0c14 88%,
+				#c81a2e 100%
+			)
+			bottom / 100% 50% no-repeat;
+	background:
+		radial-gradient(
+			ellipse 48% 140% at 0% 70%,
+			rgb(140 22 32 / 0.95) 0%,
+			rgb(90 12 22 / 0.6) 45%,
+			transparent 100%
+		),
+		#000;
+	--ring-w: 3px;
 	box-shadow:
-		0 -2px 14px rgb(184 74 217 / 0.35),
-		0 4px 16px rgb(25 211 214 / 0.22),
-		inset 0 0 14px rgb(0 0 0 / 0.95);
-	transition:
-		transform 120ms ease,
-		box-shadow 120ms ease;
+		0 -4px 14px rgb(220 212 255 / 0.4),
+		-6px 0 18px rgb(74 63 230 / 0.6),
+		6px 0 18px rgb(227 36 58 / 0.55),
+		0 6px 16px rgb(34 211 220 / 0.45);
+	transition: transform 120ms ease;
 
-	&::before {
+	&:active {
+		transform: scale(0.98);
+	}
+}
+
+/* Legend item: cyan left/bottom-left edge, red→purple→white top, lavender
+   right edge, blue-violet bottom; red glow inside on the left. */
+@utility tottem-legend-pill {
+	position: relative;
+	isolation: isolate;
+	border-radius: 9999px;
+	color: #fff;
+	--ring:
+		linear-gradient(
+				90deg,
+				#1fb9c2 0%,
+				#3a1a22 14%,
+				#e3243a 30%,
+				#c42b55 42%,
+				#9a5ae8 62%,
+				#efe9ff 88%,
+				#c9b6ff 100%
+			)
+			top / 100% 50% no-repeat,
+		linear-gradient(
+				90deg,
+				#1fc3cc 0%,
+				#1fc3cc 22%,
+				#14707e 34%,
+				#3f2fc8 55%,
+				#5a3ee6 80%,
+				#a98af0 100%
+			)
+			bottom / 100% 50% no-repeat;
+	background:
+		radial-gradient(
+			ellipse 55% 130% at 0% 85%,
+			rgb(150 20 32 / 0.9) 0%,
+			rgb(90 10 20 / 0.55) 45%,
+			transparent 100%
+		),
+		#000;
+	box-shadow:
+		0 -2px 10px rgb(227 36 58 / 0.3),
+		4px -2px 12px rgb(210 195 255 / 0.3),
+		-3px 3px 12px rgb(31 195 204 / 0.35),
+		0 4px 12px rgb(90 62 230 / 0.35);
+	transition: transform 120ms ease;
+
+	&:active {
+		transform: scale(0.98);
+	}
+}
+
+/* Selected legend item: flat cyan fill, light purple→white rim and glow */
+@utility tottem-pill-active {
+	position: relative;
+	isolation: isolate;
+	border-radius: 9999px;
+	color: #fff;
+	--ring: linear-gradient(90deg, #b28cff 0%, #e6dcff 40%, #ffffff 100%);
+	background: linear-gradient(180deg, #2fcdd5 0%, #1fc0c9 55%, #19b4bf 100%);
+	box-shadow:
+		0 -2px 10px rgb(178 140 255 / 0.5),
+		0 0 14px rgb(230 225 255 / 0.45);
+}
+
+/* DAY tile: blue-violet top-left, white top-right, red right edge, cyan
+   bottom-left; black fill with dark red rising from the bottom. */
+@utility tottem-day {
+	position: relative;
+	isolation: isolate;
+	border-radius: 28px;
+	color: #fff;
+	--ring: conic-gradient(
+		from 0deg,
+		#d9d2ff 0deg,
+		#efeaff 40deg,
+		#c890e8 75deg,
+		#e3243a 120deg,
+		#6a0f1c 165deg,
+		#1fc3cc 220deg,
+		#123a52 255deg,
+		#3a2fd8 290deg,
+		#6d5cf0 320deg,
+		#d9d2ff 360deg
+	);
+	background:
+		radial-gradient(
+			ellipse 90% 70% at 25% 100%,
+			rgb(140 22 32 / 0.95) 0%,
+			rgb(90 12 22 / 0.65) 45%,
+			transparent 100%
+		),
+		linear-gradient(180deg, #000 0%, #000 45%, #2a060b 100%);
+	--ring-w: 3px;
+	box-shadow:
+		-6px -4px 18px rgb(74 63 230 / 0.55),
+		6px 0 18px rgb(227 36 58 / 0.45),
+		0 6px 14px rgb(31 195 204 / 0.4),
+		0 -4px 12px rgb(220 212 255 / 0.3);
+	transition: transform 120ms ease;
+
+	&:active {
+		transform: scale(0.98);
+	}
+}
+
+/* Shared 2px gradient border for the neon buttons above. */
+@layer components {
+	.tottem-pill::before,
+	.tottem-legend-pill::before,
+	.tottem-pill-active::before,
+	.tottem-day::before {
 		content: "";
 		position: absolute;
 		inset: 0;
 		z-index: -1;
 		border-radius: inherit;
-		padding: 2px;
-		background: linear-gradient(
-			180deg,
-			rgb(184 74 217 / 0.85) 0%,
-			rgb(70 45 110 / 0.45) 35%,
-			rgb(40 40 60 / 0.35) 60%,
-			rgb(25 211 214 / 0.75) 100%
-		);
+		padding: var(--ring-w, 2px);
+		background: var(--ring);
 		-webkit-mask:
 			linear-gradient(#000 0 0) content-box,
 			linear-gradient(#000 0 0);
@@ -66,26 +209,6 @@ body {
 			linear-gradient(#000 0 0);
 		pointer-events: none;
 	}
-
-	&:active {
-		transform: scale(0.98);
-		box-shadow:
-			0 -2px 18px rgb(184 74 217 / 0.55),
-			0 4px 22px rgb(25 211 214 / 0.45),
-			inset 0 0 14px rgb(0 0 0 / 0.95);
-	}
-}
-
-/* Selected legend item: filled cyan pill with a soft glow */
-@utility tottem-pill-active {
-	position: relative;
-	border-radius: 9999px;
-	color: #fff;
-	background: linear-gradient(180deg, #4fe6e8 0%, #19d3d6 45%, #0fb3b8 100%);
-	box-shadow:
-		0 0 22px rgb(25 211 214 / 0.55),
-		inset 0 2px 0 rgb(255 255 255 / 0.35),
-		inset 0 -3px 8px rgb(10 90 120 / 0.35);
 }
 
 /* Round cyan -> purple action button (back / close) */

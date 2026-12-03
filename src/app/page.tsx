@@ -8,9 +8,11 @@ export default function Home() {
 
 			<div className="flex flex-1 items-center justify-center pt-[100px]">
 				<h1 className="tottem-headline text-center text-[86px] leading-[1.15]">
+					Start
+					<br />
 					Your Journey
 					<br />
-					Starts Here
+					Of Discovery
 				</h1>
 			</div>
 

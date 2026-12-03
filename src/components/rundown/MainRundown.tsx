@@ -13,7 +13,7 @@ export default function MainRundown() {
 				<Link
 					key={d.n}
 					href={d.href}
-					className="tottem-pill flex size-[222px] flex-col items-center justify-center rounded-[28px]! font-iqos uppercase"
+					className="tottem-day flex size-[222px] flex-col items-center justify-center font-iqos uppercase"
 				>
 					<span className="text-[48px] leading-none">Day</span>
 					<span className="text-[110px] leading-none font-bold">{d.n}</span>

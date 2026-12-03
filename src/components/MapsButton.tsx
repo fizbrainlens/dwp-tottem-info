@@ -22,7 +22,7 @@ export default function MapsButton({
 		<Link
 			href={linkUrl}
 			aria-current={active ? "page" : undefined}
-			className={`${active ? "tottem-pill-active" : "tottem-pill"} flex h-[78px] items-center gap-2 pr-5 pl-6 font-iqos ${className ?? ""}`}
+			className={`${active ? "tottem-pill-active" : "tottem-legend-pill"} flex h-[78px] items-center gap-2 pr-5 pl-6 font-iqos ${className ?? ""}`}
 		>
 			<span className="flex w-[52px] flex-none justify-center">
 				<Image
