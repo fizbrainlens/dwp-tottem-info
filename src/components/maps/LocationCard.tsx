@@ -1,56 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { Location } from "./locations";
-import NavLegends from "./NavLegends";
 
-/* ---- Zoomed-map geometry (1080×1920 kiosk) ---------------------------- */
-const MAP_RATIO = 1282 / 2754; // height / width of map-tottem-crop.png
-const BASE_WIDTH = 990; // main-map width on the overview page
-const ZOOM = 4;
-const MAP_W = BASE_WIDTH * ZOOM;
-const MAP_H = MAP_W * MAP_RATIO;
-const AREA_TOP = 380; // zoomed-map window, in page px
-const AREA_HEIGHT = 680;
-// Where the selected location lands inside the window (from the mockup).
-const FOCUS_X = 470;
-const FOCUS_Y = 306;
-
-function ZoomedMap({ location }: { location: Location }) {
-	const spot = location.hotspot;
-
-	// Locations that aren't on the 2026 map show the whole map instead.
-	const style = spot
-		? {
-				width: MAP_W,
-				height: MAP_H,
-				left: FOCUS_X - (spot.left / 100) * MAP_W,
-				top: FOCUS_Y - (spot.top / 100) * MAP_H,
-			}
-		: {
-				width: BASE_WIDTH,
-				height: BASE_WIDTH * MAP_RATIO,
-				left: `calc(50% - ${BASE_WIDTH / 2}px)`,
-				top: 20,
-			};
-
-	return (
-		<Link
-			href="/map"
-			aria-label="Back to map"
-			className="absolute inset-x-0 overflow-hidden mask-t-from-80% mask-b-from-78% mask-l-from-65% mask-r-from-90%"
-			style={{ top: AREA_TOP, height: AREA_HEIGHT }}
-		>
-			<Image
-				src="/2026/map-tottem-crop.png"
-				alt=""
-				width={2754}
-				height={1282}
-				priority
-				className="absolute max-w-none"
-				style={style}
-			/>
-		</Link>
-	);
+/** Card position relative to the location's hotspot, in page px. The
+ * values come from the 2026 mockup, where the hotspot sits at (470, 686). */
+export function cardOffset(location: Location) {
+	const left = location.pointItems ? 435 : 566;
+	return { dx: left - 470, dy: (location.cardTop ?? 840) - 686 };
 }
 
 function Coin({
@@ -85,14 +40,12 @@ function Coin({
 	);
 }
 
-function PopupCard({ location }: { location: Location }) {
+/** White info card. The parent positions it: the top-left corner is the
+ * card's anchor; content grows downward. */
+export default function LocationCard({ location }: { location: Location }) {
 	const wide = !!location.pointItems;
 	return (
-		// Card is anchored by its top edge (matches the design); content grows downward.
-		<div
-			className={`absolute ${wide ? "left-[435px] w-[590px]" : "left-[566px] w-[458px]"}`}
-			style={{ top: location.cardTop ?? 840 }}
-		>
+		<div className={`relative ${wide ? "w-[590px]" : "w-[458px]"}`}>
 			{/* Icon bubble overlapping the top-left corner */}
 			<div className="absolute -top-[74px] -left-[65px] grid size-[88px] place-items-center rounded-full bg-white shadow-[0_0_24px_rgb(25_211_214/0.35)]">
 				<Image
@@ -177,15 +130,5 @@ function PopupCard({ location }: { location: Location }) {
 				{location.tnc && <p className="mt-4 text-[11px]">*T&amp;C Apply</p>}
 			</div>
 		</div>
-	);
-}
-
-export default function LocationDetail({ location }: { location: Location }) {
-	return (
-		<>
-			<ZoomedMap location={location} />
-			<PopupCard location={location} />
-			<NavLegends activeKey={location.key} />
-		</>
 	);
 }

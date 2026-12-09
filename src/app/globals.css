@@ -401,3 +401,11 @@ body {
 		@apply bg-background text-foreground;
 	}
 }
+
+/* Map info card: appears once the zoom animation has settled. */
+@keyframes tottem-card-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}

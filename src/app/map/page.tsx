@@ -3,9 +3,9 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import LogoIqos from "@/components/LogoIqos";
-import LocationDetail from "@/components/maps/LocationDetail";
 import { LOCATION_BY_KEY } from "@/components/maps/locations";
-import MapsMain from "@/components/maps/MapsMain";
+import MapCanvas from "@/components/maps/MapCanvas";
+import NavLegends from "@/components/maps/NavLegends";
 
 export default function MapDwpPage() {
 	return (
@@ -17,7 +17,7 @@ export default function MapDwpPage() {
 
 function MapDwpContent() {
 	const searchParams = useSearchParams();
-	// `?page=<key>` → location popup; unknown/missing keys fall back to the overview.
+	// `?page=<key>` → zoom to that location; unknown/missing keys show the whole map.
 	const location = LOCATION_BY_KEY[searchParams.get("page") ?? ""];
 
 	return (
@@ -26,7 +26,9 @@ function MapDwpContent() {
 				<LogoIqos />
 			</div>
 
-			{location ? <LocationDetail location={location} /> : <MapsMain />}
+			{/* One map instance for every ?page so switching locations animates. */}
+			<MapCanvas location={location} />
+			<NavLegends activeKey={location?.key} />
 		</div>
 	);
 }
