@@ -21,7 +21,7 @@ function MapDwpContent() {
 	const location = LOCATION_BY_KEY[searchParams.get("page") ?? ""];
 
 	return (
-		<div className="bg-tottem flex h-screen w-full flex-col text-white">
+		<div className="bg-tottem flex min-h-dvh w-full flex-col pb-footer text-white kiosk:h-screen kiosk:min-h-0 kiosk:pb-0">
 			<div className="relative z-10 flex justify-center">
 				<LogoIqos />
 			</div>

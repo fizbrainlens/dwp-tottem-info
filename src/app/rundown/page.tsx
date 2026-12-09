@@ -20,8 +20,8 @@ function RundownContent() {
 	const day = RUNDOWN.find((d) => d.key === searchParams.get("day"));
 
 	return (
-		<div className="bg-tottem flex h-screen w-full flex-col items-center font-iqos text-white">
-			<div className="mb-10 flex justify-center">
+		<div className="bg-tottem flex min-h-dvh w-full flex-col items-center pb-footer font-iqos text-white kiosk:h-screen kiosk:min-h-0 kiosk:pb-0">
+			<div className="mb-8 flex justify-center kiosk:mb-10">
 				<LogoIqos />
 			</div>
 

@@ -40,27 +40,36 @@ function Coin({
 	);
 }
 
-/** White info card. The parent positions it: the top-left corner is the
- * card's anchor; content grows downward. */
-export default function LocationCard({ location }: { location: Location }) {
+/** White info card. On the kiosk the parent positions it: the top-left
+ * corner is the card's anchor; content grows downward. `compact` is the
+ * full-width mobile card shown under the map. */
+export default function LocationCard({
+	location,
+	compact = false,
+}: {
+	location: Location;
+	compact?: boolean;
+}) {
 	const wide = !!location.pointItems;
 	return (
-		<div className={`relative ${wide ? "w-[590px]" : "w-[458px]"}`}>
+		<div
+			className={`relative ${compact ? "w-full" : wide ? "w-[590px]" : "w-[458px]"}`}
+		>
 			{/* Icon bubble overlapping the top-left corner */}
-			<div className="absolute -top-[74px] -left-[65px] grid size-[88px] place-items-center rounded-full bg-white shadow-[0_0_24px_rgb(25_211_214/0.35)]">
+			<div className="absolute -top-[30px] left-3 z-10 grid size-[60px] kiosk:z-auto kiosk:-top-[74px] kiosk:-left-[65px] kiosk:size-[88px] place-items-center rounded-full bg-white shadow-[0_0_24px_rgb(25_211_214/0.35)]">
 				<Image
 					src={`/icon/${location.icon}`}
 					alt=""
 					width={56}
 					height={56}
-					className="h-auto max-h-[46px] w-auto max-w-[56px] invert hue-rotate-180"
+					className="h-auto max-h-[30px] w-auto max-w-[38px] invert hue-rotate-180 kiosk:max-h-[46px] kiosk:max-w-[56px]"
 				/>
 			</div>
 
 			{/* Concave fillets that blend the bubble into the card (speech-bubble join) */}
 			<span
 				aria-hidden
-				className="absolute -top-3 left-[11px] size-3"
+				className="absolute -top-3 left-[11px] hidden size-3 kiosk:block"
 				style={{
 					background:
 						"radial-gradient(circle at 100% 0, transparent 11.5px, #fff 12px)",
@@ -68,7 +77,7 @@ export default function LocationCard({ location }: { location: Location }) {
 			/>
 			<span
 				aria-hidden
-				className="absolute top-[9px] -left-3 size-3"
+				className="absolute top-[9px] -left-3 hidden size-3 kiosk:block"
 				style={{
 					background:
 						"radial-gradient(circle at 0 100%, transparent 11.5px, #fff 12px)",
@@ -76,39 +85,41 @@ export default function LocationCard({ location }: { location: Location }) {
 			/>
 
 			<div
-				className={`relative rounded-[14px] rounded-tl-none bg-white px-8 pb-7 font-iqos text-[#2b2833] shadow-[0_0_40px_rgb(25_211_214/0.45)] ${location.points ? "pt-[46px]" : "pt-[26px]"}`}
+				className={`relative rounded-[14px] bg-white px-5 pb-5 font-iqos text-[#2b2833] shadow-[0_0_40px_rgb(25_211_214/0.45)] kiosk:rounded-tl-none kiosk:px-8 kiosk:pb-7 ${location.points ? "pt-[56px] kiosk:pt-[46px]" : "pt-[40px] kiosk:pt-[26px]"}`}
 			>
 				{location.points && (
-					<div className="absolute top-0 right-0 flex h-[64px] items-center gap-2 rounded-tr-[14px] rounded-bl-[14px] bg-tottem-cyan px-5 text-white">
-						<Coin value={location.points} size={40} />
-						<span className="text-[16px] font-bold">Points</span>
+					<div className="absolute top-0 right-0 flex h-[44px] items-center gap-2 rounded-tr-[14px] rounded-bl-[14px] bg-tottem-cyan px-3 text-white kiosk:h-[64px] kiosk:px-5">
+						<Coin value={location.points} size={compact ? 30 : 40} />
+						<span className="text-[14px] font-bold kiosk:text-[16px]">
+							Points
+						</span>
 					</div>
 				)}
 
-				<h2 className="text-[20px] leading-tight font-bold tracking-[0.02em] uppercase">
+				<h2 className="text-[16px] leading-tight font-bold kiosk:text-[20px] tracking-[0.02em] uppercase">
 					{location.title}
 				</h2>
 
 				{location.lead && (
-					<p className="mt-3 text-[19px] leading-[1.35] font-bold">
+					<p className="mt-2 text-[14px] leading-[1.35] font-bold kiosk:mt-3 kiosk:text-[19px]">
 						{location.lead}
 					</p>
 				)}
 				<p
-					className={`${location.lead ? "" : "mt-3"} text-[19px] leading-[1.35]`}
+					className={`${location.lead ? "" : "mt-2 kiosk:mt-3"} text-[14px] leading-[1.35] kiosk:text-[19px]`}
 				>
 					{location.description}
 				</p>
 
 				{location.callout && (
-					<div className="mt-4 rounded-lg bg-tottem-cyan px-6 py-3 text-[17px] leading-snug text-white">
+					<div className="mt-3 rounded-lg bg-tottem-cyan px-4 py-2.5 text-[13px] leading-snug kiosk:mt-4 kiosk:px-6 kiosk:py-3 kiosk:text-[17px] text-white">
 						<p className="font-bold">{location.callout.title}</p>
 						<p>{location.callout.body}</p>
 					</div>
 				)}
 
 				{location.pointItems && (
-					<div className="mt-3 grid grid-cols-2 gap-x-[62px]">
+					<div className="mt-3 grid grid-cols-1 gap-x-6 sm:grid-cols-2 kiosk:gap-x-[62px]">
 						{[0, 1].map((col) => (
 							<ul key={col}>
 								{location.pointItems
@@ -116,10 +127,14 @@ export default function LocationCard({ location }: { location: Location }) {
 									.map((item) => (
 										<li
 											key={item.label}
-											className="flex h-[34px] items-center justify-between border-b border-[#bdbdc4] text-[16px]"
+											className="flex h-[32px] items-center justify-between border-b border-[#bdbdc4] text-[13px] kiosk:h-[34px] kiosk:text-[16px]"
 										>
 											<span>{item.label}</span>
-											<Coin value={item.points} size={30} label="Points" />
+											<Coin
+												value={item.points}
+												size={compact ? 26 : 30}
+												label="Points"
+											/>
 										</li>
 									))}
 							</ul>
@@ -127,7 +142,9 @@ export default function LocationCard({ location }: { location: Location }) {
 					</div>
 				)}
 
-				{location.tnc && <p className="mt-4 text-[11px]">*T&amp;C Apply</p>}
+				{location.tnc && (
+					<p className="mt-3 text-[11px] kiosk:mt-4">*T&amp;C Apply</p>
+				)}
 			</div>
 		</div>
 	);

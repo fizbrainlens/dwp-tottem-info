@@ -16,13 +16,13 @@ export default function BackButton({
 	return (
 		<Link
 			href={href}
-			className={`flex items-center justify-end gap-4 font-iqos ${className ?? ""}`}
+			className={`flex items-center justify-end gap-3 font-iqos kiosk:gap-4 ${className ?? ""}`}
 		>
-			<span className="text-[20px] uppercase tracking-[0.3em] text-white">
+			<span className="text-[12px] uppercase tracking-[0.2em] text-white kiosk:text-[20px] kiosk:tracking-[0.3em]">
 				{label}
 			</span>
-			<span className="tottem-round size-[66px]">
-				<Undo2 className="size-8" strokeWidth={2.5} />
+			<span className="tottem-round size-[44px] kiosk:size-[66px]">
+				<Undo2 className="size-5 kiosk:size-8" strokeWidth={2.5} />
 			</span>
 		</Link>
 	);

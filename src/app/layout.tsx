@@ -13,6 +13,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  // Lets the 21+ footer sit above the iPhone home indicator (safe-area insets).
+  viewportFit: 'cover',
   // Also supported but less commonly used
   // interactiveWidget: 'resizes-visual',
 }

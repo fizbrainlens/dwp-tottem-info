@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { isKioskViewport } from "@/hooks/useKiosk";
 
 export function useIdleTimeout(timeoutMs: number = 80000) {
 	const router = useRouter();
@@ -13,6 +14,8 @@ export function useIdleTimeout(timeoutMs: number = 80000) {
 		}
 
 		timeoutRef.current = setTimeout(() => {
+			// Kiosk only: a phone visitor is not sent back to the menu.
+			if (!isKioskViewport()) return;
 			router.push("/");
 		}, timeoutMs);
 	};

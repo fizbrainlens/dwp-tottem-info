@@ -8,7 +8,7 @@ export default function LogoIqos() {
 			width={2236}
 			height={462}
 			priority
-			className="mt-[95px] h-auto w-[min(840px,78vw)]"
+			className="mt-8 h-auto w-[min(840px,78vw)] kiosk:mt-[95px]"
 		/>
 	);
 }

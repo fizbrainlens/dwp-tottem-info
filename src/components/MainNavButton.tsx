@@ -12,8 +12,9 @@ export default function MainNavButton({
 	return (
 		<Link
 			href={iqosLink}
-			className={`tottem-pill flex h-[93px] w-[min(815px,85vw)] items-center justify-center
-				font-iqos text-[40px] uppercase tracking-wide ${className ?? ""}`}
+			className={`tottem-pill flex h-[60px] w-[min(815px,85vw)] items-center justify-center
+				px-4 text-center font-iqos text-[clamp(15px,4.6vw,24px)] uppercase tracking-wide
+				kiosk:h-[93px] kiosk:px-0 kiosk:text-[40px] ${className ?? ""}`}
 		>
 			{iqosLabel}
 		</Link>

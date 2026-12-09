@@ -3,11 +3,22 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Kiosk (1080×1920 totem) layout from 1080px up; unprefixed classes are the
+   mobile layout. Declared after the built-in breakpoints, so `kiosk:` wins
+   over `md:`. Keep in sync with KIOSK_QUERY in hooks/useKiosk.ts. */
+@custom-variant kiosk (@media (min-width: 1080px));
+
 html,
 body {
 	touch-action: pan-x pan-y;
 	-ms-touch-action: pan-x pan-y;
 	overscroll-behavior: none;
+}
+
+/* Mobile only: room to leave under page content for the fixed 21+ footer
+   (FooterPeringatan), plus a little breathing space. */
+@utility pb-footer {
+	padding-bottom: calc(104px + env(safe-area-inset-bottom));
 }
 
 /* ---------- Tottem 2026 design system (Curious Beats x DWP) ---------- */
