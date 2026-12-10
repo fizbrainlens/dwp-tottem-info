@@ -68,14 +68,14 @@ export const LOCATIONS: Location[] = [
 		title: "House of IQOS",
 		icon: "icon-houseofiqos.png",
 		description:
-			"Welcome to the land of the curious. Discover, explore and collect points for a chance to get exclusive rewards*.",
+			"Welcome to the Land of the Curious. Discover, explore and collect points for a chance to get exclusive rewards*.",
 		pointItems: [
 			// Column order: first four fill the left column, last four the right.
 			{ label: "See Yourself Beyond", points: 50 },
 			{ label: "Curiosity in 360", points: 50 },
 			{ label: "Iconic Glow Up", points: 0 },
 			{ label: "Turn Beats into Art", points: 50 },
-			{ label: "Find your true Bond", points: 50 },
+			{ label: "Find Your True Bond", points: 50 },
 			{ label: "Road to Unlimited", points: 50 },
 			{ label: "Taste Experience", points: 100 },
 			{ label: "IQOS Club Privilege", points: 50 },
@@ -88,7 +88,7 @@ export const LOCATIONS: Location[] = [
 		key: "stage3",
 		title: "Stage 3",
 		icon: "icon-stage3.png",
-		description: "Turn up the feeling and move with the moment.",
+		description: "Turn up the beat and move with the moment.",
 		hotspot: { top: 75.7, left: 51.8 },
 	},
 	{
@@ -137,8 +137,8 @@ export const LOCATIONS: Location[] = [
 		description:
 			"See DWP from a whole new angle. An exclusive spot above the crowd, made for the curious.",
 		callout: {
-			title: "Beyond the frame",
-			body: "Capture yourself with the Main Stage in a wide-angle shot.",
+			title: "Curiosity from Above",
+			body: "Capture your penthouse moment with a view of the Main Stage as the backdrop.",
 		},
 		cardTop: 777,
 		hotspot: { top: 17.5, left: 59 },
