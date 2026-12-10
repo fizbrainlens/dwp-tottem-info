@@ -155,11 +155,23 @@ export const LOCATIONS: Location[] = [
 		key: "iconictower",
 		title: "Iconic Tower",
 		icon: "icon-iconictower.svg",
-		lead: "Ready To See Yourself on the big screen?",
-		description: "Get on camera and see yourself live on the LED.",
+		description: "",
+		callout: {
+			title: "Ready to See Yourself on the big screen?",
+			body: "Steal the spotlight and catch yourself live on the LED! 25+ only.",
+		},
 		cardTop: 865,
 		hotspot: { top: 26.4, left: 31.8 },
 	},
+	// {
+	// 	key: "iconictower",
+	// 	title: "Iconic Tower",
+	// 	icon: "icon-iconictower.svg",
+	// 	lead: "Ready To See Yourself on the big screen?",
+	// 	description: "Get on camera and see yourself live on the LED.",
+	// 	cardTop: 865,
+	// 	hotspot: { top: 26.4, left: 31.8 },
+	// },
 ];
 
 export const LOCATION_BY_KEY: Record<string, Location> = Object.fromEntries(
