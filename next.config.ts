@@ -6,6 +6,8 @@ const isStatic = process.env.STATIC_EXPORT === "true";
 
 const nextConfig: NextConfig = {
 	allowedDevOrigins: ["192.168.1.10"],
+	// Inlined at build time so client code knows it is the offline kiosk build.
+	env: { NEXT_PUBLIC_OFFLINE: String(isStatic) },
 	...(isStatic && {
 		output: "export",
 		trailingSlash: true,
