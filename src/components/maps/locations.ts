@@ -178,24 +178,5 @@ export const LOCATION_BY_KEY: Record<string, Location> = Object.fromEntries(
 	LOCATIONS.map((loc) => [loc.key, loc]),
 );
 
-/**
- * Legend order (3 columns on the kiosk, read left→right; the last 2 are
- * centred). Kept separate from LOCATIONS so reordering the legend never
- * touches the map data.
- */
-export const LEGEND_KEYS = [
-	"qridestation",
-	"qrideshelter",
-	"regbooth",
-	"curiosityportal",
-	"iconictower",
-	"giantmap",
-	"houseofiqos",
-	"drumnbus",
-	"stage1",
-	"vvipblowfish",
-	"penthouse",
-	"thediscoverydeck",
-	"stage3",
-	"stage2",
-].filter((key) => key in LOCATION_BY_KEY);
+/** Legend order, as in the 2026 design (3 columns, read left→right). */
+export const LEGEND_KEYS = LOCATIONS.map((loc) => loc.key);
