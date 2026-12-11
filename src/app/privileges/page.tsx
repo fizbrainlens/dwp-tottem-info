@@ -12,8 +12,9 @@ export default function PrivilegesPage() {
 
 			<div className="mt-8 flex w-full flex-col items-center justify-center kiosk:mt-20">
 				<video
-					src="/iqos-privileges.mp4"
+					src="https://pub-c64a21f88aa44f159659ec964e13ff22.r2.dev/iqos-priv-dwp-2026.mp4"
 					autoPlay
+					preload="auto"
 					muted
 					loop
 					playsInline
