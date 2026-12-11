@@ -37,7 +37,7 @@ export const LOCATIONS: Location[] = [
 		icon: "icon-regbooth.png",
 		description:
 			"The first stop in your journey of discovery. Quick, easy and effortless.",
-		hotspot: { top: 31.7, left: 7.3 },
+		hotspot: { top: 37.2, left: 6.25 },
 	},
 	{
 		key: "giantmap",
@@ -45,7 +45,7 @@ export const LOCATIONS: Location[] = [
 		icon: "icon-giantmap.png",
 		description:
 			"Find your way to your next discovery. Your ultimate guide to explore.",
-		hotspot: { top: 25.5, left: 10.4 },
+		hotspot: { top: 38.9, left: 32 },
 	},
 	{
 		key: "vvipblowfish",
@@ -53,7 +53,7 @@ export const LOCATIONS: Location[] = [
 		icon: "icon-vvipblowfish.png",
 		description:
 			"The ultimate spot to unwind and celebrate. Exclusive views and elevated vibes all night long.",
-		hotspot: { top: 25.8, left: 71.5 },
+		hotspot: { top: 32.8, left: 70.5 },
 	},
 	{
 		key: "stage1",
@@ -61,7 +61,7 @@ export const LOCATIONS: Location[] = [
 		icon: "icon-stage.png",
 		description:
 			"Dance beneath the wings of Garuda Stage, where the beat comes to life.",
-		hotspot: { top: 10.7, left: 83.5 },
+		hotspot: { top: 20.5, left: 82.75 },
 	},
 	{
 		key: "houseofiqos",
@@ -82,14 +82,14 @@ export const LOCATIONS: Location[] = [
 		],
 		tnc: true,
 		cardTop: 708,
-		hotspot: { top: 25.3, left: 49.7 },
+		hotspot: { top: 24, left: 49.25 },
 	},
 	{
 		key: "stage3",
 		title: "Stage 3",
 		icon: "icon-stage3.png",
 		description: "Turn up the beat and move with the moment.",
-		hotspot: { top: 75.7, left: 51.8 },
+		hotspot: { top: 72.1, left: 50.6 },
 	},
 	{
 		key: "curiosityportal",
@@ -97,14 +97,14 @@ export const LOCATIONS: Location[] = [
 		icon: "icon-curiosityportal.svg",
 		description:
 			"A welcoming entry point where curiosity transports you into a new dimension.",
-		hotspot: { top: 35, left: 16.1 },
+		hotspot: { top: 34, left: 16.1 },
 	},
 	{
 		key: "qridestation",
 		title: "Q-Ride Station",
 		icon: "icon-qride.png",
 		description: "Hop on the ride and skip the traffic.",
-		hotspot: { top: 45.1, left: 8.2 },
+		hotspot: { top: 49.5, left: 7 },
 	},
 	{
 		key: "penthouse",
@@ -112,14 +112,14 @@ export const LOCATIONS: Location[] = [
 		icon: "icon-penthouse.png",
 		description:
 			"Enjoy the best view of Garuda Stage while collecting points for exclusive rewards.",
-		hotspot: { top: 19.9, left: 62.5 },
+		hotspot: { top: 26.2, left: 65 },
 	},
 	{
 		key: "stage2",
 		title: "Stage 2",
 		icon: "icon-stage.png",
 		description: "Let every beat take you somewhere unexpected.",
-		hotspot: { top: 55.9, left: 87 },
+		hotspot: { top: 56.6, left: 86 },
 	},
 	{
 		key: "drumnbus",
@@ -128,7 +128,7 @@ export const LOCATIONS: Location[] = [
 		points: 50,
 		description:
 			"Where local DJs spin and the vibe never stops. Join the groove, collect points, and feel the rhythm up close.",
-		hotspot: { top: 29, left: 37.8 },
+		hotspot: { top: 34.2, left: 38.5 },
 	},
 	{
 		key: "thediscoverydeck",
@@ -141,7 +141,7 @@ export const LOCATIONS: Location[] = [
 			body: "Capture your penthouse moment with a view of the Main Stage as the backdrop.",
 		},
 		cardTop: 777,
-		hotspot: { top: 17.5, left: 59 },
+		hotspot: { top: 20.5, left: 59 },
 	},
 	{
 		key: "qrideshelter",
@@ -149,7 +149,7 @@ export const LOCATIONS: Location[] = [
 		icon: "icon-qride.png",
 		description:
 			"Skip the walk, chase the rhythm. Your ultimate shortcut to every beat.",
-		hotspot: { top: 63, left: 8.3 },
+		hotspot: { top: 61.5, left: 16.1 },
 	},
 	{
 		key: "iconictower",
@@ -161,7 +161,7 @@ export const LOCATIONS: Location[] = [
 			body: "Steal the spotlight and catch yourself live on the LED! 25+ only.",
 		},
 		cardTop: 865,
-		hotspot: { top: 26.4, left: 31.8 },
+		hotspot: { top: 24, left: 31.8 },
 	},
 	// {
 	// 	key: "iconictower",

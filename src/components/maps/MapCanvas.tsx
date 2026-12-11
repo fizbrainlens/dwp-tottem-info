@@ -15,7 +15,7 @@ import { useKiosk, useViewportWidth } from "@/hooks/useKiosk";
 import LocationCard, { cardOffset } from "./LocationCard";
 import { LOCATIONS, type Location } from "./locations";
 
-const MAP_RATIO = 1282 / 2754; // map-tottem-crop.png height / width
+const MAP_RATIO = 1237 / 3500; // map-tottem-crop.png height / width
 const ANIM_MS = 700;
 const SPOTS = LOCATIONS.flatMap((loc) => (loc.hotspot ? [loc.hotspot] : []));
 
@@ -251,8 +251,8 @@ export default function MapCanvas({ location }: { location?: Location }) {
 					<Image
 						src="/2026/map-tottem-crop.png"
 						alt="DWP 2026 Map"
-						width={2754}
-						height={1282}
+						width={3500}
+						height={1237}
 						priority
 						draggable={false}
 						className="absolute max-w-none select-none"
