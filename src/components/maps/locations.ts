@@ -178,5 +178,20 @@ export const LOCATION_BY_KEY: Record<string, Location> = Object.fromEntries(
 	LOCATIONS.map((loc) => [loc.key, loc]),
 );
 
-/** Legend order, as in the 2026 design (3 columns, read left→right). */
-export const LEGEND_KEYS = LOCATIONS.map((loc) => loc.key);
+/** Legend order (3 columns, read left→right; last row of 2 is centred). */
+export const LEGEND_KEYS = [
+	"qridestation",
+	"qrideshelter",
+	"regbooth",
+	"curiosityportal",
+	"iconictower",
+	"giantmap",
+	"houseofiqos",
+	"drumnbus",
+	"stage1",
+	"vvipblowfish",
+	"penthouse",
+	"thediscoverydeck",
+	"stage3",
+	"stage2",
+];
